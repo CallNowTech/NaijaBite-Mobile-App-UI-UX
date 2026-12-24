@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaijaBite | Nigerian Food Delivery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: auto;
+      background: white;
+      padding-bottom: 35px;
+    }
+
+    header {
+      padding: 22px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ec702c;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .location {
+      color: #777;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .cart-button {
+      background: #fff0e7;
+      color: #ec702c;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .hero {
+      margin: 5px 20px 22px;
+      padding: 25px 20px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #ec702c, #f39a54);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .search-box {
+      margin: 0 20px 25px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #eee;
+      background: #f8f8f8;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #ec702c;
+    }
+
+    .section {
+      padding: 0 20px;
+      margin-bottom: 27px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: #ec702c;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .category {
+      border: 0;
+      background: white;
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      color: #444;
+      cursor: pointer;
+      padding: 5px 2px 9px;
+      border-radius: 12px;
+    }
+
+    .category-photo {
+      width: 100%;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 7px;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .food-card {
+      border: 1px solid #eee;
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-info {
+      padding: 11px;
+    }
+
+    .food-info h3 {
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 36px;
+    }
+
+    .food-price {
+      color: #ec702c;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 9px 0;
+    }
+
+    .add-cart {
+      width: 100%;
+      padding: 10px 5px;
+      background: #ec702c;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .add-cart:hover {
+      background: #d85d1d;
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      color: #777;
+      font-size: 14px;
+      text-align: center;
+      padding: 25px 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* CART */
+    #cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .cart-panel {
+      background: white;
+      width: 100%;
+      max-width: 430px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cart-header h2 {
+      font-size: 20px;
+    }
+
+    #close-cart {
+      background: #f2f2f2;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 13px 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info strong {
+      font-size: 13px;
+    }
+
+    .cart-item-info p {
+      font-size: 12px;
+      color: #777;
+      margin-top: 5px;
+    }
+
+    .remove-cart-item {
+      border: none;
+      background: #fff0ed;
+      color: #d94836;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #checkout {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #ec702c;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #checkout:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 350px) {
+      .categories {
+        gap: 4px;
+      }
+
+      .category {
+        font-size: 10px;
+      }
+
+      .food-grid {
+        gap: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <header>
+      <div>
+        <div class="logo">NaijaBite.</div>
+        <div class="location">Delivering to Abuja, Nigeria</div>
+      </div>
+
+      <button class="cart-button" id="open-cart" type="button">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </header>
+
+    <section class="hero">
+      <h1>Delicious Nigerian meals, delivered.</h1>
+      <p>Your favourite meals, freshly prepared and ready to enjoy.</p>
+    </section>
+
+    <section class="search-box">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search for your favourite meal..."
+      >
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Categories</h2>
+        <span>Explore meals</span>
+      </div>
+
+      <div class="categories">
+
+        <button class="category" type="button">
+          <img class="category-photo"
+            src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=300"
+            alt="Rice">
+          Rice
+        </button>
+
+        <button class="category" type="button">
+          <img class="category-photo"
+            src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300"
+            alt="Chicken">
+          Chicken
+        </button>
+
+        <button class="category" type="button">
+          <img class="category-photo"
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=300"
+            alt="Soups">
+          Soups
+        </button>
+
+        <button class="category" type="button">
+          <img class="category-photo"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300"
+            alt="Fast Food">
+          Fast Food
+        </button>
+
+        <button class="category" type="button">
+          <img class="category-photo"
+            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300"
+            alt="Drinks">
+          Drinks
+        </button>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Popular Meals</h2>
+        <span>Made with love</span>
+      </div>
+
+      <div class="food-grid" id="food-grid">
+
+        <article class="food-card"
+          data-name="Jollof Rice & Chicken"
+          data-price="4500"
+          data-category="Rice">
+
+          <img
+            src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=300"
+            alt="Jollof Rice and Chicken">
+
+          <div class="food-info">
+            <h3>Jollof Rice & Chicken</h3>
+            <div class="food-price">₦4,500</div>
+            <button class="add-cart" type="button">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="food-card"
+          data-name="Grilled Chicken"
+          data-price="5000"
+          data-category="Chicken">
+
+          <img
+            src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600"
+            alt="Grilled Chicken">
+
+          <div class="food-info">
+            <h3>Grilled Chicken</h3>
+            <div class="food-price">₦5,000</div>
+            <button class="add-cart" type="button">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="food-card"
+          data-name="Egusi Soup & Pounded Yam"
+          data-price="4000"
+          data-category="Soups">
+
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+            alt="Soup meal">
+
+          <div class="food-info">
+            <h3>Egusi Soup & Pounded Yam</h3>
+            <div class="food-price">₦4,000</div>
+            <button class="add-cart" type="button">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="food-card"
+          data-name="Classic Beef Burger"
+          data-price="3500"
+          data-category="Fast Food">
+
+          <img
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+            alt="Beef Burger">
+
+          <div class="food-info">
+            <h3>Classic Beef Burger</h3>
+            <div class="food-price">₦3,500</div>
+            <button class="add-cart" type="button">Add to Cart</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      NaijaBite © 2026 | Portfolio demonstration project.
+    </footer>
+
+  </main>
+
+  <!-- SHOPPING CART -->
+  <div id="cart-overlay">
+    <div class="cart-panel">
+
+      <div class="cart-header">
+        <h2>Your Shopping Cart</h2>
+        <button id="close-cart" type="button">✕</button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="cart-summary">
+        <span>Total</span>
+        <span id="cart-total">₦0</span>
+      </div>
+
+      <button id="checkout" type="button" disabled>
+        Proceed to Checkout
+      </button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
