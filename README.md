@@ -12,9 +12,9 @@ NaijaBite is a modern food ordering app concept designed to provide users with a
 - Responsive UI design
 
 ## Screenshots
-![NaijaBite App Screenshot 1](screenshot1.png)
+![NaijaBite App Screenshot 1](NaijaBite-Search-Feature.png)
 
-![NaijaBite App Screenshot 2](screenshot2.png)
+![NaijaBite App Screenshot 2](NaijaBite-Shopping-Cart.png)
 
 ## Technologies
 HTML, CSS, JavaScript
